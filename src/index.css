@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  color: #212529;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 text-white px-4 py-2 rounded-none hover:bg-primary-600 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary-500 border-2 border-primary-500 px-4 py-2 rounded-none hover:bg-primary-50 transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-alert-critical text-white px-4 py-2 rounded-none hover:bg-red-700 transition-all duration-200;
+  }
+
+  .btn-success {
+    @apply bg-alert-normal text-white px-4 py-2 rounded-none hover:bg-green-700 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white border border-neutral-200 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-neutral-200 font-semibold text-neutral-800;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-neutral-300 rounded-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+  }
+
+  .select-field {
+    @apply w-full px-3 py-2 border border-neutral-300 rounded-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white;
+  }
+
+  .table-container {
+    @apply overflow-x-auto;
+  }
+
+  .table {
+    @apply w-full border-collapse;
+  }
+
+  .table th {
+    @apply px-4 py-3 text-left text-sm font-semibold text-neutral-700 bg-neutral-100 border-b border-neutral-200;
+  }
+
+  .table td {
+    @apply px-4 py-3 text-sm text-neutral-600 border-b border-neutral-100;
+  }
+
+  .table tr:hover {
+    @apply bg-neutral-50;
+  }
+
+  .table-row-selected {
+    @apply bg-primary-50 border-l-4 border-primary-500;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-airworthy {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .status-maintenance {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+
+  .status-grounded {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .status-in-flight {
+    @apply bg-blue-100 text-blue-800;
+  }
+
+  .alert-dot {
+    @apply w-2 h-2 rounded-full inline-block mr-2;
+  }
+
+  .alert-critical {
+    @apply bg-alert-critical animate-breath;
+  }
+
+  .alert-warning {
+    @apply bg-alert-warning animate-pulse-slow;
+  }
+
+  .alert-normal {
+    @apply bg-alert-normal;
+  }
+
+  .sidebar-item {
+    @apply flex items-center px-4 py-3 text-neutral-300 hover:bg-primary-600 hover:text-white cursor-pointer transition-colors duration-150;
+  }
+
+  .sidebar-item-active {
+    @apply bg-primary-600 text-white border-r-4 border-white;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 animate-fade-in;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-none shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto animate-scale-in;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-neutral-200 rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full transition-all duration-500 ease-out;
+  }
+
+  .tooltip {
+    @apply absolute z-50 px-2 py-1 text-xs text-white bg-neutral-800 rounded-none whitespace-nowrap;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #f1f3f5;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #adb5bd;
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #6C757D;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grid-bg {
+    background-image: 
+      linear-gradient(to right, rgba(10, 36, 99, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 36, 99, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
